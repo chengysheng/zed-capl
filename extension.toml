@@ -1,6 +1,6 @@
 id = "capl"
 name = "CAPL"
-version = "0.1.0"
+version = "0.2.0"
 schema_version = 1
 authors = ["chengyuansheng <yuanshengcheng@hotmail.com>"]
 description = "CAPL language support for Vector CANoe/CANalyzer"
@@ -9,3 +9,7 @@ snippets = ["./snippets/capl.json"]
 [grammars.capl]
 repository = "file:///D:/zed/tree-sitter-capl"
 rev = "a0a900e78aeb376fbf188f7ac94266fa1ee0a6b0"
+
+[language_servers.capl-lsp]
+name = "CAPL LSP"
+languages = ["CAPL"]
