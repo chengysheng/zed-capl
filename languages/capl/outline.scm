@@ -27,7 +27,11 @@
 (enumerator
   name: (identifier) @name) @item
 
-; Global variables inside the variables block
+; Global variables inside the variables block, grouped under a collapsible
+; "variables" item so long variable lists can be folded in the outline panel.
+(variables_block
+  "variables" @name) @item
+
 (variables_block
   (declaration
     declarators: (declarator_list
