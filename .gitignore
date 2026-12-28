@@ -1,4 +1,5 @@
 # Grammar checkout created by Zed when installing the dev extension
 grammars/
-# Rust build output
-target/
+# Rust build output and the wasm module assembled by Zed
+/target/
+/extension.wasm
