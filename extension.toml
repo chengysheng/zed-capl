@@ -8,4 +8,4 @@ snippets = ["./snippets/capl.json"]
 
 [grammars.capl]
 repository = "file:///D:/zed/tree-sitter-capl"
-rev = "420faf0133a4ecd58da2f1f73cfd8fcecb10a869"
+rev = "a0a900e78aeb376fbf188f7ac94266fa1ee0a6b0"
