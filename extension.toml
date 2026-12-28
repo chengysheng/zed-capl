@@ -1,0 +1,10 @@
+id = "capl"
+name = "CAPL"
+version = "0.1.0"
+schema_version = 1
+authors = ["chengyuansheng <yuanshengcheng@hotmail.com>"]
+description = "CAPL language support for Vector CANoe/CANalyzer"
+
+[grammars.capl]
+repository = "file:///D:/zed/tree-sitter-capl"
+rev = "68b4ed37f1269bb8491626293e54793713a8fc36"
