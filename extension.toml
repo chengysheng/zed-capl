@@ -7,4 +7,4 @@ description = "CAPL language support for Vector CANoe/CANalyzer"
 
 [grammars.capl]
 repository = "file:///D:/zed/tree-sitter-capl"
-rev = "aa60f5f31e398eafe0d73fa5c5f7b48d986ef8b4"
+rev = "420faf0133a4ecd58da2f1f73cfd8fcecb10a869"
