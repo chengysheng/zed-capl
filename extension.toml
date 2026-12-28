@@ -9,7 +9,7 @@ snippets = ["./snippets/capl.json"]
 
 [grammars.capl]
 repository = "https://github.com/chengysheng/tree-sitter-capl"
-rev = "a0a900e78aeb376fbf188f7ac94266fa1ee0a6b0"
+rev = "c17d46e49a1a288639c9d355dff063eca4bb21f3"
 
 [language_servers.capl-lsp]
 name = "CAPL LSP"
