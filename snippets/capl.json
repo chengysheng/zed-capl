@@ -1,0 +1,86 @@
+{
+  "Includes block": {
+    "prefix": "inc",
+    "body": ["includes", "{", "    #include \"${1:File}.cin\"", "    $0", "}"],
+    "description": "CAPL includes block"
+  },
+  "Variables block": {
+    "prefix": "var",
+    "body": ["variables", "{", "    $0", "}"],
+    "description": "CAPL global variables block"
+  },
+  "on message handler": {
+    "prefix": "onmsg",
+    "body": ["on message ${1:MsgName}", "{", "    $0", "}"],
+    "description": "Event handler for a received message"
+  },
+  "on timer handler": {
+    "prefix": "ontimer",
+    "body": ["on timer ${1:timerName}", "{", "    $0", "}"],
+    "description": "Event handler for a timer"
+  },
+  "on sysvar handler": {
+    "prefix": "onsysvar",
+    "body": ["on sysvar ${1:Namespace::VarName}", "{", "    $0", "}"],
+    "description": "Event handler for a system variable change"
+  },
+  "on diagResponse handler": {
+    "prefix": "ondiag",
+    "body": ["on diagResponse ${1:ECU}", "{", "    $0", "}"],
+    "description": "Event handler for a diagnostic response"
+  },
+  "on start handler": {
+    "prefix": "onstart",
+    "body": ["on start", "{", "    $0", "}"],
+    "description": "Event handler for measurement start"
+  },
+  "Test case": {
+    "prefix": "tc",
+    "body": ["testcase ${1:TestCaseName}()", "{", "    $0", "}"],
+    "description": "CAPL test case"
+  },
+  "Function": {
+    "prefix": "func",
+    "body": ["${1:void} ${2:FunctionName}(${3:})", "{", "    $0", "}"],
+    "description": "CAPL function definition"
+  },
+  "if statement": {
+    "prefix": "if",
+    "body": ["if (${1:condition})", "{", "    $0", "}"],
+    "description": "if statement"
+  },
+  "for loop": {
+    "prefix": "for",
+    "body": ["for (${1:i} = 0; ${1:i} < ${2:count}; ${1:i}++)", "{", "    $0", "}"],
+    "description": "for loop"
+  },
+  "while loop": {
+    "prefix": "while",
+    "body": ["while (${1:condition})", "{", "    $0", "}"],
+    "description": "while loop"
+  },
+  "switch statement": {
+    "prefix": "switch",
+    "body": [
+      "switch (${1:expression})",
+      "{",
+      "    case ${2:value}:",
+      "        $0",
+      "        break;",
+      "    default:",
+      "        break;",
+      "}"
+    ],
+    "description": "switch statement"
+  },
+  "Struct definition": {
+    "prefix": "struct",
+    "body": ["struct ${1:Name}", "{", "    $0", "};"],
+    "description": "struct definition"
+  },
+  "Enum definition": {
+    "prefix": "enum",
+    "body": ["enum ${1:Name}", "{", "    $0", "};"],
+    "description": "enum definition"
+  }
+}
