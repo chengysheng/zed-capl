@@ -11,32 +11,39 @@ A [Zed](https://zed.dev) extension providing [CAPL](https://www.vector.com) (Com
 - Block comment toggle (default `Ctrl+/` uses `// `, block comments use `/* */`)
 - Text objects for functions, structs/enums and comments
 - Snippets for common CAPL constructs (`inc`, `var`, `onmsg`, `ontimer`, `onsysvar`, `ondiag`, `onstart`, `tc`, `func`, `if`, `for`, `while`, `switch`, `struct`, `enum`)
-- **Go to definition** (`F12`, or `Ctrl+Click` on a name) for CAPL functions, `testcase` / `testfunction` names, variables, function parameters and enumeration members, backed by the companion [`capl-lsp`](../capl-lsp) language server. It resolves definitions in the current file (including local scopes and parameters), in files pulled in via `#include`, and then anywhere in the workspace (`.can`/`.cin`, UTF-8 or GBK).
+- **Go to definition** (`F12`, or `Ctrl+Click` on a name) for CAPL functions, `testcase` / `testfunction` names, variables, function parameters and enumeration members, backed by the companion [`capl-lsp`](https://github.com/chengysheng/capl-lsp) language server. It resolves definitions in the current file (including local scopes and parameters), in files pulled in via `#include`, and then anywhere in the workspace (`.can`/`.cin`, UTF-8 or GBK).
 
-The grammar lives in a separate repository: [`tree-sitter-capl`](../tree-sitter-capl) (referenced from `extension.toml`). The language server lives in [`capl-lsp`](../capl-lsp).
+The grammar lives in a separate repository: [`tree-sitter-capl`](https://github.com/chengysheng/tree-sitter-capl) (referenced from `extension.toml`). The language server lives in [`capl-lsp`](https://github.com/chengysheng/capl-lsp).
 
 ## Installation
 
-### As a dev extension (current setup)
+### From the Zed extension registry
 
-1. Build the language server and put it on `PATH`:
-   ```sh
-   cd ../capl-lsp && cargo build --release
-   cp target/release/capl-lsp.exe ~/.local/bin/    # any directory on PATH
-   ```
-2. Open the command palette (`Ctrl+Shift+P`) and run `zed: extensions`.
-3. Click **Install Dev Extension** and select this directory (`zed-capl`). Zed compiles `src/lib.rs` to `wasm32-wasip2` and the grammar to wasm on install.
-4. Open any `.can` or `.cin` file. The language indicator should show **CAPL**; put the cursor on a function call and press `F12` to jump to its definition.
+Install **CAPL** from the Zed extensions page (`zed: extensions`). The extension
+automatically downloads the matching `capl-lsp` binary from the
+[`capl-lsp` releases](https://github.com/chengysheng/capl-lsp/releases).
 
-If `extension.toml` points to the grammar through a `file://` URL, keep the `tree-sitter-capl` directory at the referenced path. After pulling or committing grammar changes, run `./scripts/sync-grammar-rev.sh` so `rev` matches the grammar repository HEAD, then reinstall/reload the dev extension. Rebuild and re-copy `capl-lsp.exe` after changing the language server.
+If a `capl-lsp` binary is already on `PATH`, the extension uses it instead of
+downloading one. Prebuilt language server binaries are currently published for
+Windows x86_64; on other platforms build `capl-lsp` from source
+(`cargo build --release`) and put it on `PATH`.
 
-### Publishing to the Zed extension registry (not done yet)
+### As a dev extension
 
-1. Push `tree-sitter-capl` to a public GitHub repository (keep `src/parser.c` committed).
-2. Push this repository to a public GitHub repository.
-3. In `extension.toml`, change `[grammars.capl] repository` to the GitHub URL (HTTPS) and keep `rev` at the grammar commit SHA.
-4. The extension launches `capl-lsp` from `PATH`; Zed's publishing rules do not allow bundling a language server with the extension, so publish `capl-lsp` binaries as GitHub releases and download them from `language_server_command` (via `zed::github_release_by_tag_name` / `download_file`) before publishing.
-5. Fork `zed-industries/extensions`, add this repository as a submodule under `extensions/capl`, add an entry for `capl` to `extensions.toml` (version must match `extension.toml`), run `pnpm sort-extensions`, and open a pull request.
+1. Open the command palette (`Ctrl+Shift+P`) and run `zed: extensions`.
+2. Click **Install Dev Extension** and select this directory (`zed-capl`). Zed compiles `src/lib.rs` to `wasm32-wasip2` and the grammar to wasm on install.
+3. Open any `.can` or `.cin` file. The language indicator should show **CAPL**; put the cursor on a name and press `F12` to jump to its definition.
+
+For local grammar development, `extension.toml` can point `[grammars.capl] repository`
+at a `file://` URL; after committing grammar changes run
+`./scripts/sync-grammar-rev.sh` so `rev` matches the grammar repository HEAD,
+then reinstall/reload the dev extension.
+
+## Releasing
+
+1. In `tree-sitter-capl`, push the grammar commit and run `./scripts/sync-grammar-rev.sh` here.
+2. In `capl-lsp`, run `scripts/sync-grammar.sh` (vendored parser), bump the version, push, and create a GitHub release with assets named `capl-lsp-<os>-<arch>[.exe]` (e.g. `capl-lsp-windows-x86_64.exe`).
+3. Bump `version` in `extension.toml` and `Cargo.toml`, push `zed-capl`, and update the `extensions/capl` submodule in the `zed-industries/extensions` registry repository (`extensions.toml` entry version must match).
 
 ## Development
 
@@ -54,7 +61,7 @@ Query files live in `languages/capl/*.scm` and can be checked against the gramma
 
 ## Limitations
 
-- The language server (`capl-lsp`) currently only implements go to definition for functions, `testcase` and `testfunction` names; there is no completion, diagnostics, hover or find-references yet.
+- The language server (`capl-lsp`) currently only implements go to definition for functions, `testcase` / `testfunction` names, variables, parameters and enumeration members; there is no completion, diagnostics, hover or find-references yet.
 - Standard CAPL keywords are matched case-sensitively; a few common case variants (`Void`, `mstimer`, `DiagRequest`/`DiagResponse` with qualifiers) are accepted explicitly. Event names after `on` are matched generically, so any casing works there.
 - CAPL files saved in legacy encodings (for example GBK, marked with `/*@!Encoding:936*/`) are not decoded by the extension. If Chinese comments look garbled, reopen the file in Zed with **Reopen with Encoding** and pick GBK/GB18030. (The language server does decode GBK files it reads from disk.)
 
