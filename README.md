@@ -11,7 +11,7 @@ A [Zed](https://zed.dev) extension providing [CAPL](https://www.vector.com) (Com
 - Block comment toggle (default `Ctrl+/` uses `// `, block comments use `/* */`)
 - Text objects for functions, structs/enums and comments
 - Snippets for common CAPL constructs (`inc`, `var`, `onmsg`, `ontimer`, `onsysvar`, `ondiag`, `onstart`, `tc`, `func`, `if`, `for`, `while`, `switch`, `struct`, `enum`)
-- **Go to definition** (`F12`, or `Ctrl+Click` on a function name) for CAPL functions, `testcase` and `testfunction` names, backed by the companion [`capl-lsp`](../capl-lsp) language server. It resolves definitions in the current file, in files pulled in via `#include`, and then anywhere in the workspace (`.can`/`.cin`, UTF-8 or GBK).
+- **Go to definition** (`F12`, or `Ctrl+Click` on a name) for CAPL functions, `testcase` / `testfunction` names, variables, function parameters and enumeration members, backed by the companion [`capl-lsp`](../capl-lsp) language server. It resolves definitions in the current file (including local scopes and parameters), in files pulled in via `#include`, and then anywhere in the workspace (`.can`/`.cin`, UTF-8 or GBK).
 
 The grammar lives in a separate repository: [`tree-sitter-capl`](../tree-sitter-capl) (referenced from `extension.toml`). The language server lives in [`capl-lsp`](../capl-lsp).
 
